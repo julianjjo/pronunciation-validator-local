@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>local-pronunce · English pronunciation validator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>local-pronunce</h1>
+    <p class="subtitle">Local English pronunciation validator · open source · offline</p>
+  </header>
+
+  <main>
+    <section class="card" id="setup">
+      <h2>1. Configure</h2>
+      <div class="row">
+        <label>
+          Frase / palabra a practicar
+          <input type="text" id="text-input" placeholder="e.g. She sells seashells by the seashore" />
+        </label>
+      </div>
+      <div class="row">
+        <label>
+          Backend
+          <select id="backend-select"></select>
+        </label>
+        <label>
+          Reducción de ruido
+          <input type="checkbox" id="denoise" checked />
+        </label>
+      </div>
+      <div class="status" id="status">cargando...</div>
+    </section>
+
+    <section class="card" id="record">
+      <h2>2. Record</h2>
+      <div class="controls">
+        <button id="record-btn" class="primary">Grabar</button>
+        <button id="stop-btn" disabled>Detener</button>
+        <audio id="playback" controls></audio>
+      </div>
+      <div class="hint">Di la frase o palabra completa. Mantén presionado el botón o haz click y vuelve a click para detener.</div>
+    </section>
+
+    <section class="card hidden" id="result">
+      <h2>3. Resultado</h2>
+      <div class="score-row">
+        <div class="score-circle" id="score-circle">
+          <span id="score-value">--</span>
+        </div>
+        <div class="score-meta">
+          <div><strong>Detectado:</strong> <span id="detected-text">--</span></div>
+          <div><strong>Backend:</strong> <span id="backend-used">--</span></div>
+          <div><strong>Audio:</strong> <span id="audio-info">--</span></div>
+          <div><strong>Pipeline:</strong> <span id="elapsed">--</span></div>
+        </div>
+      </div>
+      <div class="notes" id="global-notes"></div>
+      <table class="words" id="words-table">
+        <thead>
+          <tr>
+            <th>Palabra</th>
+            <th>Score</th>
+            <th>IPA esperado</th>
+            <th>IPA detectado</th>
+            <th>Notas</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="guide">
+        <h3>Guía fonética</h3>
+        <div><strong>Frase IPA:</strong> <span id="ref-ipa">--</span></div>
+        <div><strong>Fonemas detectados:</strong> <span id="detected-ipa">--</span></div>
+        <audio id="ref-audio" controls></audio>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Hecho con FastAPI · faster-whisper · Allosaurus / wav2vec2 · CMUDict · espeak-ng</small>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
